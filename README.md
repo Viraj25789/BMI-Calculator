@@ -1,5 +1,7 @@
 # BMI Calculator
 
+![BMI Calculator checks](https://github.com/Viraj25789/BMI-Calculator/actions/workflows/bmi-calculator-checks.yml/badge.svg)
+
 A small browser-based BMI calculator with a PHP endpoint that stores each calculation in MySQL.
 
 ## Features
