@@ -45,6 +45,8 @@ Requirements: PHP 8+ with the MySQLi extension, MySQL 8+ or MariaDB, and a local
 
 5. Open http://127.0.0.1:8000/one.html.
 
+For a step-by-step Windows setup using XAMPP and phpMyAdmin, see [LOCAL_SETUP_WINDOWS.md](LOCAL_SETUP_WINDOWS.md).
+
 ## Calculation and data handling
 
 The BMI formula is:
