@@ -33,6 +33,9 @@ jobs:
           php-version: "8.2"
           tools: none
       - name: Check PHP syntax
-        run: php -l save_data.php
+        run: |
+          php -l save_data.php
+          php -l index.php
+          php -l config.example.php
       - name: Check JavaScript syntax
         run: node --check script.js
