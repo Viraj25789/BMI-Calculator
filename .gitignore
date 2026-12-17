@@ -1,0 +1,8 @@
+# Private hosting credentials
+config.local.php
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
