@@ -24,8 +24,8 @@ if (!is_numeric($heightInput) || !is_numeric($weightInput)) {
 $height = (float) $heightInput;
 $weight = (float) $weightInput;
 
-if (!is_finite($height) || !is_finite($weight) || $height <= 0 || $weight <= 0) {
-    respond(400, ['success' => false, 'message' => 'Height and weight must be greater than zero.']);
+if (!is_finite($height) || !is_finite($weight) || $height <= 0 || $weight <= 0 || $height > 300 || $weight > 1000) {
+    respond(400, ['success' => false, 'message' => 'Enter a realistic height (up to 300 cm) and weight (up to 1000 kg).']);
 }
 
 $bmi = $weight / (($height / 100) ** 2);
@@ -35,10 +35,20 @@ if (!is_finite($bmi)) {
 
 $status = $bmi < 18.5 ? 'Underweight' : ($bmi < 25 ? 'Normal' : 'Overweight');
 
-$host = getenv('DB_HOST') ?: 'localhost';
-$dbName = getenv('DB_NAME') ?: 'bmi_db';
-$username = getenv('DB_USER') ?: 'root';
-$password = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
+// A private config file supports shared PHP hosts that do not expose environment variables.
+// Never commit config.local.php; it contains the hosting database credentials.
+$localConfigPath = __DIR__ . '/config.local.php';
+$localConfig = is_file($localConfigPath) ? require $localConfigPath : [];
+
+if (!is_array($localConfig)) {
+    error_log('BMI Calculator config.local.php must return an array.');
+    respond(500, ['success' => false, 'message' => 'Server database configuration is invalid.']);
+}
+
+$host = (string) ($localConfig['DB_HOST'] ?? getenv('DB_HOST') ?: 'localhost');
+$dbName = (string) ($localConfig['DB_NAME'] ?? getenv('DB_NAME') ?: 'bmi_db');
+$username = (string) ($localConfig['DB_USER'] ?? getenv('DB_USER') ?: 'root');
+$password = (string) ($localConfig['DB_PASS'] ?? (getenv('DB_PASS') !== false ? getenv('DB_PASS') : ''));
 
 try {
     mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
